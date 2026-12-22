@@ -1,6 +1,9 @@
-﻿import axios from 'axios';
+﻿
+import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+});
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
@@ -8,13 +11,20 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-api.interceptors.response.use(r => r, (err) => {
-  if (err?.response?.status === 401) {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    if (window.location.pathname !== '/login') window.location.href = '/login';
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('refresh_token');
+
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
+    }
+
+    return Promise.reject(error);
   }
-  return Promise.reject(err);
-});
+);
 
 export default api;
