@@ -1,0 +1,21 @@
+﻿# .gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+.venv/
+venv/
+.env
+.env.local
+node_modules/
+dist/
+.DS_Store
+*.log
+coverage/
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+backend/volunteermatch.db
+frontend/.env
