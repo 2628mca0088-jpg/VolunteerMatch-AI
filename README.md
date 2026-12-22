@@ -110,3 +110,10 @@ Copy `.env.example` to `.env` to override defaults:
 ## Production notes
 
 Set a strong `SECRET_KEY`, use PostgreSQL, set `SEED_DEMO_DATA=false`, restrict `CORS_ORIGINS`, and serve behind HTTPS. Matching scores remain deterministic and explainable regardless of AI provider configuration.
+
+## Project Maintainers
+
+Developed and maintained as a collaborative MCA team project.
+
+### Repository
+GitHub: https://github.com/2628mca0088-jpg/VolunteerMatch-AI
